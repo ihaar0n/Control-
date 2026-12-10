@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../link.dart';
 import '../screens/settings_sheet.dart';
 import '../theme.dart';
+import '../screens/report_sheet.dart';
 
 /// Cabecera de cada pantalla: título, nombre del PC y estado de la conexión.
 class ScreenHeader extends StatelessWidget {
@@ -39,6 +40,12 @@ class ScreenHeader extends StatelessWidget {
               ]),
             ),
             if (trailing != null) trailing!,
+            // Siempre a la vista: reportar un fallo o dar una idea.
+            IconButton(
+              onPressed: () => showReportSheet(context),
+              icon: const Icon(Icons.campaign_rounded, color: C.blueSoft),
+              tooltip: 'Reportar un fallo o dar una idea',
+            ),
             IconButton(
               onPressed: () => showSettingsSheet(context),
               icon: const Icon(Icons.tune_rounded, color: C.text2),

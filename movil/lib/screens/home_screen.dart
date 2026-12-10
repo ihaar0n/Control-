@@ -8,6 +8,7 @@ import '../link.dart';
 import '../theme.dart';
 import '../widgets/header.dart';
 import 'security.dart';
+import 'report_sheet.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -211,12 +212,65 @@ class _HomeScreenState extends State<HomeScreen> {
                       ],
                     ),
                   ),
+                  const SizedBox(height: 16),
+                  // Bien visible: cualquiera ve dónde avisar de un fallo o proponer algo.
+                  Reveal(index: 4, child: const _FeedbackCard()),
                 ]),
               ),
             ],
           ),
         );
       },
+    );
+  }
+}
+
+/// Tarjeta para reportar un fallo o dar una idea (llega como ticket al Discord del creador).
+class _FeedbackCard extends StatelessWidget {
+  const _FeedbackCard();
+
+  @override
+  Widget build(BuildContext context) {
+    return Pressable(
+      onTap: () {
+        HapticFeedback.selectionClick();
+        showReportSheet(context);
+      },
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [C.blue.withAlpha(0x38), C.red.withAlpha(0x26)],
+          ),
+          border: Border.all(color: C.blue.withAlpha(0x77)),
+          boxShadow: [BoxShadow(color: C.blue.withAlpha(0x22), blurRadius: 24, spreadRadius: -6)],
+        ),
+        child: Row(children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(color: C.blue.withAlpha(0x33), borderRadius: BorderRadius.circular(14)),
+            child: const Icon(Icons.campaign_rounded, color: C.text, size: 26),
+          ),
+          const SizedBox(width: 14),
+          const Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('¿Algo falla o tienes una idea?', style: T.h3),
+              SizedBox(height: 3),
+              Text('Cuéntaselo al creador en 1 minuto. Llega directo como un ticket.', style: T.cap),
+            ]),
+          ),
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+            decoration: BoxDecoration(color: C.blue, borderRadius: BorderRadius.circular(12)),
+            child: const Text('Reportar', style: TextStyle(fontFamily: T.body, fontWeight: FontWeight.w800, fontSize: 13.5, color: Colors.white)),
+          ),
+        ]),
+      ),
     );
   }
 }
