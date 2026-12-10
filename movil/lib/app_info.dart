@@ -1,6 +1,6 @@
 /// Datos de la app.
 class AppInfo {
-  static const version = '1.7.1';
+  static const version = '1.0.0';
 
   /// Servidor de reportes (función «report» en Supabase). Es la clave pública (anon): solo deja
   /// llamar a la función, que tiene límites anti-spam. No da acceso a nada de nadie.

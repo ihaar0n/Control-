@@ -1,7 +1,7 @@
 name: control
 description: "control: mando a distancia y lanzador para tu PC, con avisos de descargas y tareas."
 publish_to: 'none'
-version: 1.7.1+9
+version: 1.0.0+10
 
 environment:
   sdk: ^3.8.0
