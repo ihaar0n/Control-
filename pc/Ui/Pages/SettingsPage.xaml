@@ -1,0 +1,58 @@
+<UserControl x:Class="Control.Ui.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="0,14,0,6" />
+        </Style>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="36,32,36,36" MaxWidth="900" HorizontalAlignment="Left">
+            <TextBlock Text="Ajustes" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="Los cambios se aplican al pulsar «Guardar»." Style="{StaticResource BodyText}" Margin="0,6,0,22" />
+
+            <Border Style="{StaticResource Panel}" Padding="22,20">
+                <StackPanel>
+                    <TextBlock Text="Conexión desde fuera de casa (Supabase)" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Style="{StaticResource CaptionText}" Margin="0,6,0,0" TextWrapping="Wrap"
+                               Text="En supabase.com › tu proyecto › Project Settings › API copia «Project URL» y la clave pública («anon» o «publishable»). Nunca pongas la clave «service_role» ni la «secret»." />
+                    <TextBlock Text="URL del proyecto" Style="{StaticResource Label}" />
+                    <TextBox Style="{StaticResource SearchBox}" Tag="https://xxxxxxxx.supabase.co" Text="{Binding SupabaseUrl, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="Clave pública (anon / publishable)" Style="{StaticResource Label}" />
+                    <TextBox Style="{StaticResource SearchBox}" Tag="eyJhbGciOi… o sb_publishable_…" Text="{Binding SupabaseKey, UpdateSourceTrigger=PropertyChanged}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <TextBlock Text="Estado: " Foreground="{StaticResource TextMutedBrush}" />
+                        <TextBlock Text="{Binding RemoteText}" FontWeight="SemiBold" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Panel}" Padding="22,20" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="PC" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Text="Nombre que verás en el móvil" Style="{StaticResource Label}" />
+                    <TextBox Style="{StaticResource SearchBox}" Text="{Binding PcNameField, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Text="Carpeta donde se guardan los archivos del móvil" Style="{StaticResource Label}" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="Abrir" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Command="{Binding OpenReceiveCommand}" />
+                        <Button DockPanel.Dock="Right" Content="Cambiar…" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Command="{Binding BrowseReceiveCommand}" />
+                        <TextBox Style="{StaticResource SearchBox}" Text="{Binding ReceiveFolder, UpdateSourceTrigger=PropertyChanged}" />
+                    </DockPanel>
+                    <TextBlock Text="Puerto en la red de casa" Style="{StaticResource Label}" />
+                    <TextBox Style="{StaticResource SearchBox}" Width="120" HorizontalAlignment="Left" Text="{Binding PortField, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <CheckBox Style="{StaticResource Check}" Margin="0,18,0,0" IsChecked="{Binding StartWithWindows}" Content="Arrancar con Windows (en la bandeja, sin ventana)" />
+                    <CheckBox Style="{StaticResource Check}" Margin="0,12,0,0" IsChecked="{Binding AllowPower}" Content="Permitir apagar, reiniciar y suspender desde el móvil" />
+                    <CheckBox Style="{StaticResource Check}" Margin="0,12,0,0" IsChecked="{Binding NotifyPower}" Content="Avisar al móvil cuando el PC se enciende, se apaga o se suspende" />
+                    <CheckBox Style="{StaticResource Check}" Margin="0,12,0,0" IsChecked="{Binding OpenLinks}" Content="Abrir directamente en el navegador los enlaces que mande el móvil" />
+                    <CheckBox Style="{StaticResource Check}" Margin="0,12,0,0" IsChecked="{Binding ShareClip}" Content="Portapapeles compartido: lo que copies en el PC llega al móvil (cifrado)" />
+                </StackPanel>
+            </Border>
+
+            <Button Content="Guardar" Style="{StaticResource PrimaryButton}" Margin="0,18,0,0" HorizontalAlignment="Left" Padding="28,10"
+                    Command="{Binding SaveSettingsCommand}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

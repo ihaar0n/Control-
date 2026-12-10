@@ -1,0 +1,20 @@
+# Compilados y temporales
+salida/
+pc/bin/
+pc/obj/
+movil/build/
+movil/.dart_tool/
+movil/.flutter-plugins*
+movil/android/.gradle/
+movil/android/local.properties
+movil/android/app/.cxx/
+*.apk
+*.zip
+.idea/
+.vscode/
+
+# Datos privados: nunca se suben
+pc/remoto.json
+*.jks
+*.keystore
+movil/android/key.properties

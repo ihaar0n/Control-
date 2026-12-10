@@ -1,0 +1,34 @@
+name: control
+description: "control: mando a distancia y lanzador para tu PC, con avisos de descargas y tareas."
+publish_to: 'none'
+version: 1.7.0+8
+
+environment:
+  sdk: ^3.8.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: any
+  web_socket_channel: any
+  crypto: any
+  cryptography: ^2.9.0
+  shared_preferences: any
+  mobile_scanner: ^7.4.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: any
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo.png
+  fonts:
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/Figtree.ttf
+    - family: Bricolage
+      fonts:
+        - asset: assets/fonts/BricolageGrotesque.ttf

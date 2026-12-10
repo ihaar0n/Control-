@@ -1,0 +1,84 @@
+<UserControl x:Class="Control.Ui.Pages.LauncherPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="36,32,36,30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <TextBlock Text="Lanzador" Style="{StaticResource PageTitle}" />
+            <TextBlock Text="Los programas que aparecen en el móvil para abrirlos con un toque. También puedes añadirlos desde el móvil."
+                       Style="{StaticResource BodyText}" Margin="0,6,0,22" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Favoritos -->
+            <Border Style="{StaticResource Panel}" Padding="20,18" Margin="0,0,12,0">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                        <Button DockPanel.Dock="Right" Content="Añadir programa…" Style="{StaticResource PrimaryButton}" Command="{Binding BrowseAppCommand}" />
+                        <TextBlock Text="En el móvil" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding Favorites}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border CornerRadius="10" Padding="10,8" Margin="0,0,0,6" Background="{StaticResource SurfaceBrush}">
+                                        <DockPanel>
+                                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                <Button Content="&#xE70E;" FontFamily="{StaticResource IconFont}" Style="{StaticResource GhostButton}" ToolTip="Subir"
+                                                        Command="{Binding DataContext.UpFavoriteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" />
+                                                <Button Content="&#xE70D;" FontFamily="{StaticResource IconFont}" Style="{StaticResource GhostButton}" ToolTip="Bajar" Margin="4,0,0,0"
+                                                        Command="{Binding DataContext.DownFavoriteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" />
+                                                <Button Content="&#xE711;" FontFamily="{StaticResource IconFont}" Style="{StaticResource GhostButton}" ToolTip="Quitar del lanzador" Margin="4,0,0,0"
+                                                        Command="{Binding DataContext.RemoveFavoriteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding Id}" />
+                                            </StackPanel>
+                                            <Image Source="{Binding Icon}" Width="32" Height="32" VerticalAlignment="Center" />
+                                            <TextBlock Text="{Binding Name}" Margin="12,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                        </DockPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- Todos los programas -->
+            <Border Grid.Column="1" Style="{StaticResource Panel}" Padding="20,18">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                        <Button DockPanel.Dock="Right" Content="Volver a buscar" Style="{StaticResource GhostButton}" Command="{Binding RescanAppsCommand}" />
+                        <TextBlock Text="Programas instalados" Style="{StaticResource SectionTitle}" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <TextBox DockPanel.Dock="Top" Style="{StaticResource SearchBox}" Tag="Buscar programa…" Margin="0,0,0,10"
+                             Text="{Binding AppSearch, UpdateSourceTrigger=PropertyChanged}" />
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding FilteredApps}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <VirtualizingStackPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,2">
+                                        <Button DockPanel.Dock="Right" Content="Añadir" Style="{StaticResource GhostButton}"
+                                                Command="{Binding DataContext.AddAppCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" Foreground="{StaticResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
