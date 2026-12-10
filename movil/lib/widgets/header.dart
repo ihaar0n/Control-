@@ -42,7 +42,7 @@ class ScreenHeader extends StatelessWidget {
             if (trailing != null) trailing!,
             // Siempre a la vista: reportar un fallo o dar una idea.
             IconButton(
-              onPressed: () => showReportSheet(context),
+              onPressed: () => showReportSheet(context, from: title),
               icon: const Icon(Icons.campaign_rounded, color: C.blueSoft),
               tooltip: 'Reportar un fallo o dar una idea',
             ),

@@ -8,20 +8,23 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../app_info.dart';
+import '../link.dart';
 import '../native.dart';
 import '../theme.dart';
 
 /// Mandar un error, una idea u otra cosa al Discord del creador (llega como ticket).
-Future<void> showReportSheet(BuildContext context) => showModalBottomSheet<void>(
+/// [from] es la pantalla desde la que se abre (para saber dónde pasó).
+Future<void> showReportSheet(BuildContext context, {String? from}) => showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: C.popup,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-      builder: (_) => const _ReportSheet(),
+      builder: (_) => _ReportSheet(from: from),
     );
 
 class _ReportSheet extends StatefulWidget {
-  const _ReportSheet();
+  const _ReportSheet({this.from});
+  final String? from;
 
   @override
   State<_ReportSheet> createState() => _ReportSheetState();
@@ -71,6 +74,20 @@ class _ReportSheetState extends State<_ReportSheet> {
     return id;
   }
 
+  /// Contexto útil para entender el fallo (nada personal).
+  Future<Map<String, dynamic>> _context() async {
+    final l = Link.instance;
+    final p = await SharedPreferences.getInstance();
+    return {
+      if (widget.from != null) 'seccion': widget.from,
+      'conexion': switch (l.mode) { LinkMode.wifi => 'Wi-Fi', LinkMode.remote => 'Internet', LinkMode.connecting => 'Conectando', LinkMode.offline => 'Sin conexión' },
+      'emparejado': l.paired,
+      'pcOnline': l.pcOnline,
+      'segundoPlano': p.getBool('bg_on') ?? false,
+      'idioma': Platform.localeName,
+    };
+  }
+
   Future<void> _send() async {
     final msg = _text.text.trim();
     if (msg.length < 3) {
@@ -93,6 +110,7 @@ class _ReportSheetState extends State<_ReportSheet> {
               'device': _device ?? Platform.operatingSystem,
               'version': AppInfo.version,
               'install': await _installId(),
+              'info': await _context(),
               if (_image != null) 'image': base64Encode(_image!),
             }),
           )
@@ -199,7 +217,7 @@ class _ReportSheetState extends State<_ReportSheet> {
               const Icon(Icons.info_outline_rounded, size: 16, color: C.muted),
               const SizedBox(width: 6),
               Expanded(
-                child: Text('Se envía también: ${_device ?? 'tu modelo de móvil'} · control ${AppInfo.version}', style: T.cap),
+                child: Text('Se envía también: ${_device ?? 'tu modelo de móvil'} · control ${AppInfo.version} · estado de la conexión con el PC. Nada personal.', style: T.cap),
               ),
             ]),
             const SizedBox(height: 16),

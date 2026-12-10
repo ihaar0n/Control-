@@ -234,7 +234,7 @@ class _FeedbackCard extends StatelessWidget {
     return Pressable(
       onTap: () {
         HapticFeedback.selectionClick();
-        showReportSheet(context);
+        showReportSheet(context, from: 'Inicio');
       },
       child: Container(
         padding: const EdgeInsets.all(18),

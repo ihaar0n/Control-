@@ -158,7 +158,7 @@ class _SettingsSheetState extends State<_SettingsSheet> {
           ],
           const SizedBox(height: 12),
           Glass(
-            onTap: () => showReportSheet(context),
+            onTap: () => showReportSheet(context, from: 'Ajustes'),
             child: const Row(children: [
               Icon(Icons.support_agent_rounded, color: C.blueSoft),
               SizedBox(width: 12),
