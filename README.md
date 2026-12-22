@@ -9,7 +9,7 @@ Pantalla en directo, ratón y teclado, sonido, volumen por app, lanzador de prog
 
 **Gratis · Sin cuentas · Sin anuncios · Código abierto**
 
-[**⬇️ Descargar la última versión**](../../releases/latest) · [**💬 Únete al Discord**](https://discord.gg/jpDqfhDGd)
+[**⬇️ Descargar la última versión**](../../releases/latest) · [**💬 Únete al Discord**](https://discord.gg/8TVdqz3pmb)
 
 </div>
 
@@ -96,7 +96,7 @@ control está hecho para que **nadie más que tú** pueda manejar tu PC:
 
 Desde la app: **Ajustes › Reportar un fallo o dar una idea**. Llega directamente al Discord del creador como un ticket, con su número.
 
-También puedes entrar en el servidor de Discord: **[discord.gg/jpDqfhDGd](https://discord.gg/jpDqfhDGd)**.
+También puedes entrar en el servidor de Discord: **[discord.gg/8TVdqz3pmb](https://discord.gg/8TVdqz3pmb)**.
 
 ---
 
