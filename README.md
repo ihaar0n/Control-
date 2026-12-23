@@ -64,7 +64,7 @@ Todas las apps de este tipo funcionan igual (TeamViewer, Chrome Remote Desktop, 
 
 ## ⚠️ Desventajas y límites (para que sepas lo que hay)
 
-- **Hace falta tener el programa abierto en el PC.** Si cierras control en el PC (o el PC está apagado), el móvil no puede hacer nada. Por defecto arranca solo con Windows.
+- **Hace falta tener el programa abierto en el PC.** Si cierras control en el PC (o el PC está apagado), el móvil no puede hacer nada. Por defecto arranca solo con Windows, y si se cierra por accidente se vuelve a abrir en un par de minutos. Para eso crea una tarea de Windows llamada `control-vigilante` (sin permisos de administrador), que se quita al desmarcar *Arrancar con Windows* en Ajustes. Hazlo antes de borrar el programa.
 - **Solo Windows y Android.** No hay versión para Mac, Linux ni iPhone.
 - **Para usuarios nuevos funciona en tu Wi-Fi de casa.** Para usarlo **fuera de casa** necesitas poner tu propio proyecto gratuito de [Supabase](https://supabase.com) en *Ajustes* del programa del PC (URL y clave pública).
 - **El sonido del PC en el móvil solo va por Wi-Fi.**

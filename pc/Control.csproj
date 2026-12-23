@@ -17,7 +17,7 @@
     <Company>ax¡d</Company>
     <Product>control</Product>
     <AssemblyTitle>control</AssemblyTitle>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <NeutralLanguage>es-ES</NeutralLanguage>
     <SatelliteResourceLanguages>es</SatelliteResourceLanguages>
     <NuGetAudit>true</NuGetAudit>

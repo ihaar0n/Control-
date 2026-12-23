@@ -36,9 +36,24 @@ public partial class App : Application
             return;
         }
 
+        // Lo lanza la tarea del vigilante: abre control si se había cerrado solo.
+        if (e.Args.Contains("--vigilar"))
+        {
+            try { Watchdog.Check(MutexName); } catch (Exception ex) { Log.Error("Vigilante", ex); }
+            Shutdown();
+            return;
+        }
+
+        var hidden = e.Args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
         _single = new Mutex(true, MutexName, out var first);
         if (!first)
         {
+            if (hidden)
+            {
+                Shutdown();
+                return;
+            }
+
             // Ya está abierto: se le pide que muestre su ventana y este se cierra.
             try { EventWaitHandle.OpenExisting(ShowEventName).Set(); } catch { }
             Shutdown();
@@ -59,6 +74,7 @@ public partial class App : Application
         };
         AppDomain.CurrentDomain.UnhandledException += (_, ex) => Log.Add("Error grave: " + ex.ExceptionObject, "error");
 
+        Watchdog.MarkRunning();
         Services = new Host();
         await Services.StartAsync();
 
@@ -68,7 +84,6 @@ public partial class App : Application
         _tray = new TrayIcon(ShowMain, () => ShowMain("pair"), Quit);
         _window = new MainWindow(new MainViewModel(Services));
 
-        var hidden = e.Args.Any(a => a.Equals("--tray", StringComparison.OrdinalIgnoreCase));
         if (!hidden) ShowMain();
 
         _lanBeat = new Timer(_ => Services.Hub.Publish("status", Services.Router.Status(), remote: false), null, 2000, 4000);
@@ -182,6 +197,7 @@ public partial class App : Application
 
     public static void ApplyStartup(bool enabled)
     {
+        Watchdog.Apply(enabled);
         try
         {
             using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true);
@@ -216,6 +232,8 @@ public partial class App : Application
 
     public void Quit()
     {
+        Watchdog.MarkQuit();
+        Log.Add("control cerrado con «Salir»");
         _tray?.Dispose();
         _lanBeat?.Dispose();
         _remoteBeat?.Dispose();
